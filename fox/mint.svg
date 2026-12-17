@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="1000" viewBox="0 0 86 50" fill-rule="evenodd"><defs>
+<linearGradient id="body" x1="0" x2=".92" y1="0" y2=".75"><stop stop-color="#252c34"/><stop offset=".48" stop-color="#141a21"/><stop offset="1" stop-color="#0f141a"/></linearGradient>
+<linearGradient id="raised" x1=".12" x2=".96" y1=".08" y2=".65"><stop stop-color="#151b21"/><stop offset=".42" stop-color="#0d1116"/><stop offset="1" stop-color="#171d24"/></linearGradient>
+<linearGradient id="pearl" x1="0" x2=".67" y1="0" y2="1"><stop stop-color="#fdfdfb"/><stop offset=".55" stop-color="#f5f4ef"/><stop offset="1" stop-color="#e7e7e2"/></linearGradient>
+<linearGradient id="mint" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#92eddb"/><stop offset="1" stop-color="#55cdbf"/></linearGradient>
+</defs>
+<path d="M24.422 21.862 27.95 21.372 30.498 23.038 26.284 23.43Z" fill="url(#mint)"/>
+<path d="M41.5 48.9 42.15 48.1 48.65 48.1 48 48.9Z" fill="url(#mint)"/>
+</svg>
