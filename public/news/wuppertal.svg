@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#96c9db"/><stop offset="1" stop-color="#fff3cf"/></linearGradient>
+  <pattern id="windows" width="36" height="31" patternUnits="userSpaceOnUse"><path d="M8 3h11v20H8z" fill="#455966"/></pattern>
+  <pattern id="rail" width="94" height="32" patternUnits="userSpaceOnUse"><path d="m0 0 47 32L94 0" stroke="#315858" stroke-width="5"/></pattern>
+  <g id="house"><path d="M0 190H82v132H0z" fill="currentColor"/><path d="M-6 195 40 158l47 37z" fill="#964e3b"/><path d="M0 201h82v111H0z" fill="url(#windows)"/></g>
+  <g id="car"><rect x="0" y="1" width="76" height="45" rx="4" fill="#188bbf"/><path d="M0 7h76v24H0z" fill="#143b4e"/><path d="M7 10h16v17H7zm23 0h16v17H30zm23 0h16v17H53z" fill="#87bad0"/></g>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h480v360H0z"/>
+ <circle cx="349" cy="83" r="51" fill="#fff0ba"/>
+ <path d="M0 221q116-97 270-29t210-60v228H0" fill="#95ac85"/>
+ <path d="M0 205q128 98 270 24t210-50v181H0" fill="#568671"/>
+ <use href="#house" x="-23" y="14" color="#eed096"/><use href="#house" x="59" y="29" color="#e5a57b"/><use href="#house" x="141" y="54" color="#fff1d3"/><use href="#house" x="223" y="33" color="#ce7356"/><use href="#house" x="305" y="6" color="#fae9c0"/><use href="#house" x="387" y="-27" color="#f2b577"/>
+ <path d="M0 305q189 6 480-30v85H0z" fill="#417765"/>
+ <path d="M0 324q247 4 480-29v65H0z" fill="#7db0ac"/>
+ <path d="m16 340 166 2m122-10 148-10M81 352h75m255-37 22-1" stroke="#faf3ce" stroke-width="3"/>
+ <g transform="translate(0 123) skewY(-9)">
+  <path d="M0 0h480v32H0z" fill="url(#rail)"/>
+  <path d="M0 0h480M0 32h480M48 32 0 196m48-164 76 180m284-180-86 207m86-207 65 197" stroke="#25484a" stroke-width="13"/>
+  <path d="M129 39h220v17H129z" fill="#203942"/>
+  <path d="M124 56H104Q90 60 81 93v7h43m228-44h17q18 9 25 37v7h-42" fill="#238fba"/>
+  <path d="M121 63h-17q-10 9-14 25h31m240-25h10q9 7 15 25h-25" fill="#143b4e"/>
+  <use href="#car" x="122" y="55"/><use href="#car" x="201" y="55"/><use href="#car" x="280" y="55"/>
+ </g>
+</svg>

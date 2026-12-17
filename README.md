@@ -1,49 +1,44 @@
-# Hi, I'm Geonho Bae 👋
+# Geonho Bae · Robotics & Mechatronics
 
-I'm a Mechanical and System Design Engineering student at **Hongik University**, also pursuing a multidisciplinary major in **Intelligent Robotics**.
+React, TypeScript와 Three.js로 만든 배건호의 로보틱스 포트폴리오입니다. 빌드할 때 한국어 첫 화면을 HTML로 생성합니다. 브라우저에서 언어를 전환하거나 프로젝트를 열 수 있고, 로봇을 선택하면 3D 모델을 불러옵니다.
 
-I enjoy building robots from the ground up — mechanical design, 3D printing, electronics, embedded systems, and control.  
-Most of my projects are hands-on builds where I learn by designing, fabricating, testing, breaking things, and improving them.
+## 빌드 및 확인
 
-## 🔧 What I'm interested in
+Node.js 22.13 이상과 npm이 필요합니다.
 
-- Robotics & Mechatronics
-- ROS 2
-- Embedded Systems & Electronics
-- PCB Design
-- CAD & Digital Fabrication
-- 3D Printing
-- Robot Control
-- Reinforcement Learning / Sim2Real
+```sh
+npm ci
+npm test
+```
 
-## 🤖 Projects
+`npm test`는 타입 검사와 사이트 빌드를 실행한 뒤 한국어·영어 프로젝트 설명, 갤러리, 소식, 이미지 경로와 3D 모델을 확인합니다. 빌드만 하려면 `npm run build`를 실행합니다.
 
-### [WALL·E Robot](https://github.com/GUNOBAE/WALL-E)
-A university team project based on an open-source WALL·E platform, with additional work on electronics integration, charging, cooling, and battery monitoring.
+로컬에서 확인할 때는 Python 3으로 HTTP 서버를 실행하고 [로컬 미리보기](http://localhost:8000/)를 엽니다. 파일을 직접 열면 브라우저가 모듈과 모델 로딩을 차단할 수 있습니다.
 
-### [InMoov Robot Hand](https://github.com/GUNOBAE/BGH_ROBOT-HAND_inmoov)
-A servo-driven robotic hand using tendon-like strings and springs to reproduce finger motion.
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
 
-### [Quadruped Robot](https://github.com/GUNOBAE/quadruped_robot_bgh)
-An ongoing 17-DOF quadruped robot project using Raspberry Pi 5 and ROS 2.
+## 내용 수정
 
-### [BMO](https://github.com/GUNOBAE/BGH_BMO)
-A custom BMO-inspired robot project involving PCB design, embedded electronics, mechanical design, and software integration.
+| 파일 | 내용 |
+| --- | --- |
+| `app/page.tsx` | 프로필, 소속, 연락처, 외부 링크 |
+| `app/news-data.ts` | 날짜별 소식과 한영 본문 |
+| `app/catalog.ts` | 프로젝트 개요, 기술, 미디어, 참고 출처 |
+| `app/projects.tsx` | 프로젝트 갤러리와 Mini Projects 구역 |
+| `app/toolkit.tsx` | 사용 도구 |
+| `public/Geonho-Bae-CV.pdf` | 사이트 상단과 하단에서 내려받는 CV |
+| `public/Geonho-Bae-Transcript-{KO,EN}.pdf` | About과 Contact에서 사이트 언어에 맞춰 내려받는 비공식 성적표 |
+| `public/work/` | 대표 사진과 영상 |
+| `public/models/` | 3D 모델 및 미리보기 이미지 |
 
-### [AmazingHand Enhanced Build](https://github.com/GUNOBAE/BGH_AmazingHand-Enhanced-Build)
-An ongoing build based on the open-source AmazingHand project, focused on fabrication, control, and future robot-arm integration.
+GitHub Pages용 소식은 `app/news-data.ts`에서 수정한 뒤 다시 빌드합니다. `section`에 대외 활동은 `public`, 개인 프로젝트는 `personal`을 사용합니다. 날짜는 알고 있는 범위에 따라 `YYYY`, `YYYY-MM`, `YYYY-MM-DD` 중 하나로 씁니다. 새 이미지의 경로는 `./work/`처럼 상대 경로로 작성합니다.
 
-## 🛠️ How I work
+## 배포
 
-I use GitHub as the technical archive for my projects — including build notes, BOMs, CAD/PCB resources, code, references, and troubleshooting.
+이 저장소의 `main`은 GitHub 프로필입니다. 사이트 코드는 `portfolio-source`에서 관리합니다. 빌드한 결과물은 `gh-pages`의 루트에 배포합니다.
 
-I'm still learning, and that's the point. I like turning ideas into physical systems and documenting the process along the way.
+웹 루트에 `dist/` **안의 파일과 폴더**를 모두 배포합니다. 첫 화면은 `index.html`이며 `.nojekyll`도 함께 둡니다. GitHub Pages에서 사용자 도메인 루트와 저장소 하위 경로를 모두 지원합니다. 소식은 빌드에 포함되므로 별도의 서버, 계정 인증, 데이터베이스가 필요 없습니다.
 
-## 🔗 Find me
-
-- Instagram: [@project_hoyyy](https://www.instagram.com/project_hoyyy/)
-- X / Twitter: [@Project_hoyyyy](https://x.com/Project_hoyyyy)
-
----
-
-> Driven by curiosity, sustained by persistence.
+프로젝트별 원작과 오픈소스 출처는 상세 화면에서 확인할 수 있습니다. 라이브러리의 라이선스는 `public/THIRD-PARTY.txt`, 글꼴의 라이선스는 `public/fonts/`에 있습니다.

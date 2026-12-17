@@ -1,0 +1,27 @@
+{
+  "name": "geonho-bae-portfolio",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "embla-carousel-react": "8.6.0",
+    "lucide-react": "1.31.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "three": "0.179.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.179.0",
+    "esbuild": "0.27.3",
+    "typescript": "5.9.3"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "test": "npm run build && node test.mjs"
+  }
+}
