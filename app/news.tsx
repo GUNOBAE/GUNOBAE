@@ -1,5 +1,5 @@
-import {useState} from 'react';
-import {ArrowUpRight, Link2, Minus, Plus} from 'lucide-react';
+import {useState, useEffect} from 'react';
+import {ArrowUpRight, Download, FileText, Link2, Minus, Plus} from 'lucide-react';
 import {initialPosts, type NewsPost} from './news-data';
 import type {OpenProject} from './projects';
 import {Dialog} from './shared';
@@ -33,6 +33,32 @@ function cover(post: NewsPost) {
   return post.image || covers.get(post.id);
 }
 
+const winterSchool = 'kros-winter-school-2026';
+const winterCertificate = './Geonho-Bae-KROS-Winter-School-2026.pdf';
+
+function WinterSchoolStory({post,en}:{post:NewsPost,en:boolean}) {
+ const t=(ko:string,eng:string)=>en?eng:ko;
+ const paragraphs=body(post,en).split(/\n{2,}/);
+ const title=t('한국로봇학회 수료증','Korea Robotics Society certificate');
+ return <div className="winter-story">
+  {cover(post)&&<img className="winter-cover" src={cover(post)} alt={t('민형기 박사님의 MuJoCo 실습 강의','Dr. Min introducing the MuJoCo exercises')}/>}
+  {paragraphs.map((p,i)=><div key={i}>
+   <p>{p}</p>
+   {i===2&&<figure>
+    <img src="./news/kros-nav.webp" width="974" height="664" loading="lazy" alt={t('강의실 노트북에 나란히 띄운 주행 지도와 가상 부스','A laptop showing the navigation map and the simulated booth side by side')}/>
+    <figcaption>{t('왼쪽은 RViz에서 본 주행 지도, 오른쪽은 MuJoCo로 재현한 핑크랩 부스입니다.','The navigation map in RViz on the left and the PinkLAB booth in MuJoCo on the right.')}</figcaption>
+   </figure>}
+   {i===paragraphs.length-2&&<figure>
+    <img src="./news/kros-card.webp" width="1152" height="600" loading="lazy" alt={t('수업을 마치고 받은 민형기 박사님의 투명한 핑크랩 명함','The transparent PinkLAB business card Dr. Min gave me after class')}/>
+   </figure>}
+  </div>)}
+  <div className="winter-cert">
+   <a href={winterCertificate} target="_blank" rel="noopener noreferrer"><FileText aria-hidden size={21}/><span>{title}<small>PDF · 2026.12.23</small></span></a>
+   <a href={winterCertificate} download aria-label={t('수료증 PDF 다운로드','Download certificate PDF')}><Download aria-hidden size={20}/></a>
+  </div>
+ </div>
+}
+
 function Stamp({post,en}: {post: NewsPost, en: boolean}) {
   return <span className="stamp">
     <time dateTime={post.date}>{post.date.replaceAll('-', '.')}</time>
@@ -44,6 +70,18 @@ export default function News({en,show}: {en: boolean, show: OpenProject}) {
   const [year,filter] = useState('');
   const [all,expand] = useState(false);
   const [article,read] = useState<NewsPost|null>(null);
+  useEffect(() => {
+    const postId = new URLSearchParams(window.location.search).get('post');
+    if (postId) read(initialPosts.find(p=>p.id===postId) ?? null);
+  }, []);
+  function closeArticle() {
+    const url = new URL(window.location.href);
+    if (article && url.searchParams.get('post') === article.id) {
+      url.searchParams.delete('post');
+      window.history.replaceState(window.history.state, '', url);
+    }
+    read(null);
+  }
   const t = (ko: string, eng: string) => en ? eng : ko;
   const list = initialPosts.filter(p => p.date.startsWith(year));
   const groups = [
@@ -82,12 +120,14 @@ export default function News({en,show}: {en: boolean, show: OpenProject}) {
         {group.items.length===0 && <p className="empty-news">{t('등록된 소식 없음','No updates yet')}</p>}
       </section>)}
     </div>
-    {article && <Dialog title={headline(article,en)} en={en} className="article" onClose={()=>read(null)}>
+    {article && <Dialog title={headline(article,en)} en={en} className={article.id===winterSchool?"article winter-dialog":"article"} onClose={closeArticle}>
       <Stamp post={article} en={en}/>
-      {cover(article) && <img src={cover(article)} alt=""/>}
-      {body(article,en) && <p className="article-body">{body(article,en)}</p>}
+      {article.id===winterSchool ? <WinterSchoolStory post={article} en={en}/> : <>
+        {cover(article) && <img src={cover(article)} alt=""/>}
+        {body(article,en) && <p className="article-body">{body(article,en)}</p>}
+      </>}
       <div className="post-tools">
-        {related && <button className="out" onClick={()=>{read(null);show(related)}}>{t('프로젝트 보기','View project')}<ArrowUpRight size={16}/></button>}
+        {related && <button className="out" onClick={()=>{closeArticle();show(related)}}>{t('프로젝트 보기','View project')}<ArrowUpRight size={16}/></button>}
         {article.url && <a className="out" href={article.url} target="_blank" rel="noreferrer">
           <Link2 size={17}/>{article.url.startsWith('https://github.com/')?'GitHub':t('관련 링크','Related link')}
         </a>}

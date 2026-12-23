@@ -166,3 +166,37 @@
   #news .story:not(:has(.story-art)) {padding-block:20px}
   #news .story:not(:has(.story-art)) strong {font-size:1.1rem}
 }
+
+/* Winter School article */
+#news .story-art img[src$="kros-class.webp"] { object-position: 16% 50%; }
+dialog.winter-dialog { width:min(92vw,708px); }
+.winter-dialog .dialog-top {
+  position:sticky; top:-1px; z-index:1;
+  padding:18px 0 14px; margin-top:-16px; margin-bottom:6px;
+  background:white; border-bottom:1px solid var(--line);
+}
+.winter-dialog .dialog-top h3 { line-height:1.35; word-break:keep-all; }
+.winter-dialog .close { flex:none; }
+.winter-story { overflow-wrap:anywhere; }
+.winter-story p {
+  margin:1em 0 0; font-size:1.02rem; line-height:1.82; color:#343940;
+  letter-spacing:-.01em; word-break:keep-all; white-space:pre-line;
+}
+.winter-story > div:first-of-type p { font-weight:600; color:var(--ink); }
+.winter-story figure { margin:24px 0 20px; }
+.article .winter-story img { height:auto; max-height:none; margin:0; }
+.article .winter-story .winter-cover { margin:20px 0 22px; }
+.winter-story figcaption { margin-top:9px; color:#5a616b; font-size:.89rem; line-height:1.55; word-break:keep-all; }
+.winter-cert { display:flex; align-items:center; gap:12px; margin-top:26px; background:#f5f6f7; border-radius:12px; padding:10px 14px; }
+.winter-cert a { display:flex; align-items:center; justify-content:center; gap:12px; min-height:44px; min-width:44px; }
+.winter-cert a:first-child { flex:1; justify-content:flex-start; font-weight:650; padding:4px; }
+.winter-cert a:last-child { border-radius:50%; background:white; border:1px solid var(--line); }
+.winter-cert svg { flex-shrink:0; }
+.winter-cert a:hover { color:#b54110; }
+.winter-cert small { display:block; margin-top:5px; font-size:.82rem; color:#5a616b; font-weight:400; }
+@media(max-width:520px) {
+  .winter-dialog .dialog-top h3 {font-size:1.14rem}
+  .winter-story p {font-size:1rem; line-height:1.76}
+  .winter-cert {padding:8px 10px;}
+  .winter-cert a {gap:8px;}
+}
