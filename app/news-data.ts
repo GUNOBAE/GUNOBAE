@@ -20,8 +20,8 @@ const originals: NewsPost[] = [
     "kind": "education",
     "ko": "제15회 인공지능 및 로보틱스 겨울학교 수료",
     "en": "Completed the 15th AI & Robotics Winter School",
-    "bodyKo": "작년에는 민형기 박사님의 책을 보며 ROS 2를 공부했는데, 올해는 박사님께 제가 만든 시뮬레이션을 직접 보여드리고 왔습니다.\n\n12월 22일과 23일, 한국로봇학회가 주최한 제15회 인공지능 및 로보틱스 겨울학교에 다녀왔습니다. 처음 ROS 2를 접했을 때는 제 눈높이에 맞는 한글 자료가 드물었는데, 박사님의 책 덕분에 파이썬과 리눅스까지 함께 익혔습니다. 그래서인지 강의실에서 처음 뵀을 때는 꼭 연예인을 뵌 기분이었습니다.\n\n실습은 핑크랩의 로보월드 부스를 MuJoCo로 재현한 환경에서 진행했습니다. ROS 2로 양팔 로봇을 안내 데스크까지 보내 보고, 로봇이 음료대에서 컵을 집어 테이블까지 가져다주는 과정도 살펴봤습니다.\n\n‘MuJoCo는 이미 로봇이 어디 있는지 아는데, 굳이 위치를 다시 계산해야 할까?’ 실습을 하면서 든 의문입니다. 로봇이 정사각형을 따라 한 바퀴 도는 예제를 보니, 시뮬레이터가 아는 위치는 바퀴 회전량으로 추정한 위치가 얼마나 빗나갔는지 확인하는 정답지 역할을 했습니다.\n\n마지막 시간에는 평소 궁금했던 Robot-Use Agent(RUA)도 다뤘습니다. AI가 카메라 영상을 보고 로봇의 동작을 하나 고른 뒤, 그 결과를 확인하고 다음 동작을 정하는 방식입니다.\n\n가장 기억에 남는 건 로봇이 잘 잡고 있던 컵을 굳이 놓고 다시 집은 사례입니다. AI가 확인차 그리퍼를 한 번 더 닫자 로봇이 빈손이라고 잘못 알려 준 겁니다. AI 모델은 그대로 두고, 이때 ‘계속 잡고 있다’고 알려 주도록 코드를 고쳐 해결한 점이 재미있었습니다.\n\n쉬는 시간에는 원격조작에 ROS 2를 쓰면 반응이 느려지지 않을지 여쭤봤습니다. 제 손을 움직인 순간부터 화면에서 로봇의 반응을 보기까지, 어디서 얼마나 지연되는지 직접 재 보고 싶어졌습니다.\n\n수업이 끝난 뒤에는 제가 만든 시뮬레이션을 보여드리며 기구 설계와 회로, 소프트웨어를 두루 다루고 싶다는 말씀도 드렸습니다. 처음부터 다 잘해야 한다는 부담을 내려놓고, 만들고 싶은 로봇을 하나씩 만들며 필요한 기술을 익혀 가도 된다는 말씀이 특히 와닿았습니다.\n\n작년에 책을 처음 펼쳤을 때만 해도 저자분과 명함을 주고받게 될 줄은 몰랐습니다. 제 질문 하나하나에 정성껏 답해 주신 민형기 박사님께 감사드립니다. 내년 ROSCon에서 다시 뵙기로 했는데, 그때는 제가 직접 측정한 결과를 들고 찾아뵙고 싶습니다.",
-    "bodyEn": "Last year I learned ROS 2 from a book by Dr. Hyung Gi Min. This year I got to show him a simulation I had built.\n\nOn December 22 and 23, I attended the 15th AI & Robotics Winter School, hosted by the Korea Robotics Society. When I started learning ROS 2, I had trouble finding material in Korean that I could follow. Working through Dr. Min’s book chapter by chapter also helped me learn Python and Linux. Meeting him in the classroom felt a little like meeting a celebrity.\n\nWe worked in a MuJoCo simulation of PinkLAB’s booth at RobotWorld. I used ROS 2 to send a mobile robot with two arms to the information desk. We also looked at how the robot could pick up a cup from the drinks station and carry it to a table.\n\nI kept wondering why we were counting wheel rotations to work out where the robot was when MuJoCo already knew the answer. An example in which the robot drove around a square made it click. The position in the simulator gave us a reference for measuring how far the estimate from the wheels had drifted.\n\nI was particularly curious about the Robot-Use Agent (RUA) covered at the end of the course. The AI looks at a camera image, chooses one of the robot’s available actions, and checks the new view before deciding what to do next.\n\nOne example stuck with me. The robot had a perfectly good grip on a cup, yet it let go and picked it up again. The AI had tried to double-check its grip by closing the gripper a second time. The software mistakenly reported an empty hand. The team kept the same AI model and updated the code to report when the robot was still holding something.\n\nDuring a break, I asked Dr. Min whether using ROS 2 might introduce noticeable lag when operating a robot remotely. I came away wanting to measure the delay at each step, from the moment I move my hand to the moment I see the robot respond on screen.\n\nAfter class, I showed Dr. Min my simulation and told him I wanted to work across mechanical design, electronics, and software. His advice stayed with me. I could start with a robot I wanted to build and pick up the skills I needed along the way, without putting pressure on myself to master everything at once.\n\nWhen I first opened that book last year, I never imagined I would exchange business cards with its author. I’m grateful to Dr. Min for taking the time to answer each of my questions. We agreed to meet again at next year’s ROSCon. By then, I hope to have some measurements of my own to share with him.",
+    "bodyKo": "민형기 박사님의 ROS 2·MuJoCo 실습",
+    "bodyEn": "ROS 2 and MuJoCo with Dr. Hyung Gi Min",
     "url": "",
     "image": "./work/kros-class.webp"
   },
@@ -196,3 +196,39 @@ const originals: NewsPost[] = [
 ];
 
 export const initialPosts: NewsPost[] = originals.sort((a,b)=>b.date.localeCompare(a.date));
+
+// Full bilingual recap. The activity list uses the short summaries above.
+export const winterSchoolRecap = {
+  ko: {
+    intro: [
+      '작년에 민형기 박사님의 책으로 ROS 2와 파이썬, 리눅스를 공부하며 실습 과정을 블로그에 정리했습니다.',
+      '겨울학교 포스터에서 박사님 성함을 봤을 땐 이미 신청이 마감된 뒤였습니다. 꼭 한 번 직접 강의를 듣고 싶었는데, 다행히 참가할 기회가 생겼습니다.'
+    ],
+    topics: [
+      ['ROS 2와 MuJoCo', '가상 환경에서 양팔 로봇 제어하기'],
+      ['SLAM과 Nav2', '지도를 만들고 장애물을 피해 주행하기'],
+      ['MoveIt 2', '컵을 집어 옮기는 로봇팔의 경로 계획하기'],
+      ['Robot-Use Agent (RUA)', 'AI가 카메라 영상을 보고 다음 동작을 고르는 방식']
+    ],
+    closing: [
+      '박사님께 제가 만든 시뮬레이션을 보여드리고 궁금했던 점을 여쭤봤습니다. 제 질문 하나하나에 정성껏 답해 주셔서 감사했습니다.',
+      '작년에 책을 처음 펼쳤을 때만 해도 저자분과 명함을 주고받게 될 줄은 몰랐습니다. 내년 ROSCon에서 다시 뵙기로 했습니다.'
+    ]
+  },
+  en: {
+    intro: [
+      'Last year I worked through Dr. Hyung Gi Min’s book on ROS 2, learning Python and Linux along the way. I wrote up the exercises on my blog.',
+      'By the time I spotted his name on the Winter School poster, registration had closed. I’d been hoping to take a class with him in person, and luckily I got the chance.'
+    ],
+    topics: [
+      ['ROS 2 and MuJoCo', 'Controlling a dual-arm robot in simulation'],
+      ['SLAM and Nav2', 'Mapping a space and navigating around obstacles'],
+      ['MoveIt 2', 'Planning the arm movements to pick up and carry a cup'],
+      ['Robot-Use Agent (RUA)', 'How an AI agent uses camera images to choose the next action']
+    ],
+    closing: [
+      'I showed Dr. Min a simulation I’d built. I appreciated how much time he took to answer each of my questions.',
+      'When I first opened his book last year, I never imagined I’d be exchanging business cards with the author. We agreed to meet again at next year’s ROSCon.'
+    ]
+  }
+} as const;
