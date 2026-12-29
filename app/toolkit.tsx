@@ -1,3 +1,4 @@
+'use client';
 import {useState} from 'react';
 import {Box, CircuitBoard, Cpu, Code2, Terminal, GitBranch, Layers, Wrench, ScanLine, Bot, Camera, Network, Monitor, Activity, Pause, Play} from 'lucide-react';
 const tools=[
@@ -34,6 +35,7 @@ export default function Toolkit({en}:{en:boolean}){
      {tools.map(([name,ko,eng,Icon,color],i)=><button className="tool-chip" tabIndex={copy===1?-1:0} key={name} onFocus={()=>pick(i)} onBlur={()=>pick(-1)} onClick={()=>{pick(i);pause(true)}} onMouseEnter={()=>pick(i)} title={t(ko,eng)}><Icon size={24} color={color} strokeWidth={1.9}/>{name}</button>)}
     </div>)}</div>
    </div>
+   <a href="#skills" className="skills-link4">Skills <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M3 6l5 5 5-5"/></svg></a>
   </div>
   {selected!==-1&&<div className="tool-explain" role="status"><b>{tools[selected][0]}</b> · {t(tools[selected][1],tools[selected][2])}</div>}
  </section>

@@ -1,8 +1,9 @@
 import {useState, useEffect} from 'react';
-import {ArrowUpRight, Download, FileText, Link2, Minus, Plus} from 'lucide-react';
+import {ArrowUpRight, Download, FileText, ExternalLink, Box, Minus, Plus} from 'lucide-react';
 import {initialPosts, winterSchoolRecap, type NewsPost} from './news-data';
 import type {OpenProject} from './projects';
 import {Dialog} from './shared';
+import {Reactions} from './community';
 
 const types = {
   research: ['연구', 'Research'],
@@ -98,6 +99,21 @@ export default function News({en,show}: {en: boolean, show: OpenProject}) {
   useEffect(() => {
     const postId = new URLSearchParams(window.location.search).get('post');
     if (postId) read(initialPosts.find(p=>p.id===postId) ?? null);
+    const openPost = (event: Event) => {
+      const id = (event as CustomEvent<unknown>).detail;
+      const found = initialPosts.find(post => post.id === id);
+      if (found) read(found);
+    };
+    const announce = () => {
+      window.dispatchEvent(new CustomEvent('cv-feed', {detail: initialPosts}));
+    };
+    window.addEventListener('cv-news', openPost);
+    window.addEventListener('cv-feed-request', announce);
+    announce();
+    return () => {
+      window.removeEventListener('cv-news', openPost);
+      window.removeEventListener('cv-feed-request', announce);
+    };
   }, []);
   function closeArticle() {
     const url = new URL(window.location.href);
@@ -142,7 +158,7 @@ export default function News({en,show}: {en: boolean, show: OpenProject}) {
               {body(post,en) && <span className="story-lede">{body(post,en).slice(0,240)}</span>}
             </span>
           </button>)}
-        {group.items.length===0 && <p className="empty-news">{t('등록된 소식 없음','No updates yet')}</p>}
+        {group.items.length===0 && <p className="empty-news">{t('이 기간에 올라온 글이 없어요.','No updates for this period.')}</p>}
       </section>)}
     </div>
     {article && <Dialog title={headline(article,en)} en={en} className={article.id===winterSchool?"article winter-dialog":"article"} onClose={closeArticle}>
@@ -152,11 +168,12 @@ export default function News({en,show}: {en: boolean, show: OpenProject}) {
         {body(article,en) && <p className="article-body">{body(article,en)}</p>}
       </>}
       <div className="post-tools">
-        {related && <button className="out" onClick={()=>{closeArticle();show(related)}}>{t('프로젝트 보기','View project')}<ArrowUpRight size={16}/></button>}
+        {related && <button className="out" onClick={()=>{closeArticle();show(related)}}><Box size={17}/>{t('프로젝트 보기','View project')}</button>}
         {article.url && <a className="out" href={article.url} target="_blank" rel="noreferrer">
-          <Link2 size={17}/>{article.url.startsWith('https://github.com/')?'GitHub':t('관련 링크','Related link')}
+          <ExternalLink size={16}/>{article.url.startsWith('https://github.com/')?'GitHub':t('자세히 보기','Learn more')}
         </a>}
       </div>
+      <Reactions subject={'n-'+article.id} en={en}/>
     </Dialog>}
   </section>;
 }
